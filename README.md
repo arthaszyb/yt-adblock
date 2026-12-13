@@ -3,11 +3,14 @@
 Chrome MV3 扩展，屏蔽 YouTube 视频广告和信息流广告。不需要任何权限，也不拦截任何网络请求。
 
 ## 安装
+0. 到 [Releases](https://github.com/arthaszyb/yt-adblock/releases/latest) 下载 `yt-adblock-vX.Y.Z.zip`，解压到固定位置（之后不要删除或移动）
 1. 打开 `chrome://extensions`，打开右上角「开发者模式」
 2. 点「加载已解压的扩展程序」，选择本目录（含 `manifest.json` 的那层）
 3. 已经打开的 YouTube 标签页要刷新一次
 
-更新：改完代码后在扩展页点刷新图标，再刷新 YouTube 页面。
+更新：下载新版 zip 解压覆盖原文件夹，在扩展页点刷新图标，再刷新 YouTube 页面。
+
+发布新版（维护者）：改 `manifest.json` 的 `version`，提交后打同名 tag 推送即可，例如 `git tag v0.1.1 && git push origin v0.1.1`，GitHub Actions 会自动构建 zip 并创建 Release。
 
 ## 原理（为什么不容易被检测）
 | 层 | 文件 | 做法 |
