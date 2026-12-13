@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><script>
+var ytInitialPlayerResponse = {adPlacements:[{a:1}], playerAds:[1], videoDetails:{videoId:"x"}};
+var ytInitialData = {contents:[{richItemRenderer:{content:{adSlotRenderer:{}}}},{richItemRenderer:{content:{videoRenderer:{id:1}}}},{promotedSparklesWebRenderer:{}}]};
+</script></head><body>
+<div id="movie_player" class="html5-video-player ad-showing"><video></video></div>
+<tp-yt-paper-dialog><ytd-enforcement-message-view-model>blocked</ytd-enforcement-message-view-model></tp-yt-paper-dialog>
+<script>
+window.results = (async () => {
+  const r = {};
+  r.initialPR = Object.keys(ytInitialPlayerResponse);
+  r.initialData = JSON.stringify(ytInitialData.contents);
+  r.parse = Object.keys(JSON.parse('{"adSlots":[1],"auxiliaryUi":{"messageRenderers":{"enforcementMessageViewModel":{}}},"streamingData":{}}'));
+  const j = await (await fetch('/youtubei/v1/player')).json();
+  r.fetchJson = Object.keys(j);
+  r.toStrParse = JSON.parse.toString();
+  r.toStrJson = Response.prototype.json.toString();
+  r.toStrToStr = Function.prototype.toString.toString();
+  r.parseName = JSON.parse.name + '/' + JSON.parse.length;
+  return r;
+})();
+</script></body></html>

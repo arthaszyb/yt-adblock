@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "YT Ad Shield (personal)",
+  "version": "0.1.0",
+  "description": "Personal-use YouTube ad blocker: strips ad data from player responses before the player sees it.",
+  "minimum_chrome_version": "111",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://m.youtube.com/*",
+        "https://music.youtube.com/*",
+        "https://www.youtube-nocookie.com/*"
+      ],
+      "js": ["src/inject.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://m.youtube.com/*",
+        "https://music.youtube.com/*",
+        "https://www.youtube-nocookie.com/*"
+      ],
+      "js": ["src/content.js"],
+      "css": ["src/cosmetic.css"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ]
+}
